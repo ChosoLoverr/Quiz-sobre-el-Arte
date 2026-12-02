@@ -15,7 +15,6 @@ body {
   background-blend-mode: lighten;
 }
 
-/* --- PANTALLA PRINCIPAL ESTILO REN'PY --- */
 #homePage.renpy-screen {
   display: none;
   width: 100%;
@@ -29,7 +28,6 @@ body {
   flex-direction: row;
 }
 
-/* Panel Izquierdo: Fondo crema y menú vertical */
 .renpy-left-panel {
   width: 48%;
   background-color: #FBF5E4;
@@ -88,7 +86,6 @@ body {
   color: #64748B;
 }
 
-/* Panel Derecho: Fondo carmesí, formas geométricas y título */
 .renpy-right-panel {
   width: 52%;
   background-color: #C81E3A;
@@ -103,7 +100,6 @@ body {
   text-align: center;
 }
 
-/* Decoraciones geométricas estilo la imagen */
 .deco-plus {
   position: absolute;
   top: 40px;
@@ -158,7 +154,6 @@ body {
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
-/* Caja de información interactiva dentro del panel derecho */
 .renpy-info-box {
   background: rgba(251, 245, 228, 0.96);
   color: #3E2723;
@@ -195,7 +190,6 @@ body {
   padding-left: 20px;
 }
 
-/* Responsivo para celulares o pantallas pequeñas */
 @media (max-width: 850px) {
   #homePage.renpy-screen.active {
     flex-direction: column;
@@ -210,7 +204,6 @@ body {
   }
 }
 
-/* --- ESTILOS DEL QUIZ Y DIBUJO --- */
 .question-page {
   display: none;
   padding: 20px;
@@ -236,12 +229,12 @@ button {
 }
 h1 {
   font-family: "Shojumaru", system-ui;
-  color: #E6552E;
+  color: #5C3D2E;
   font-size: 40px;
 }
 h2 {
   font-family: "Limelight", sans-serif;
-  color: #FF6F47;
+  color: #C81E3A;
   margin-left: 20px;
   font-size: 30px;
 }
@@ -263,7 +256,6 @@ img {
   margin-right: 8px;
 }
 
-/* --- ESTILOS DEL ROMPECABEZAS --- */
 .puzzle-container {
   display: flex;
   justify-content: center;
@@ -337,7 +329,6 @@ img {
   display: block;
 }
 
-/* --- ESTILOS DE LA IA ASISTENTE --- */
 .ai-fab {
   position: fixed;
   bottom: 22px;

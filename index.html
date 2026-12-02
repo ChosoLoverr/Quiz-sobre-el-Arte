@@ -10,7 +10,6 @@
 
   <div class="question-page renpy-screen active" id="homePage">
     
-    <!-- Mitad Izquierda: Fondo crema con ilustración temática y botones -->
     <div class="renpy-left-panel">
       <div class="renpy-emblem">
         <svg width="145" height="145" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -28,11 +27,11 @@
       </div>
 
       <nav class="renpy-menu">
-        <button class="renpy-btn start-highlight" onclick="iniciarQuiz()">Start Quiz</button>
+        <button class="renpy-btn start-highlight" onclick="iniciarQuiz()">Empezar Quiz</button>
         <button class="renpy-btn selected" id="btn-ciencia" onclick="mostrarInfoRenpy('ciencia', this)">Ciencia</button>
         <button class="renpy-btn" onclick="irADibujoDesdeInicio()">Dibujar</button>
-        <button class="renpy-btn" onclick="irAPuzzleDesdeInicio()">Puzzle</button>
-        <button class="renpy-btn" id="btn-about" onclick="mostrarInfoRenpy('about', this)">About</button>
+        <button class="renpy-btn" onclick="irAPuzzleDesdeInicio()">Rompecabezas</button>
+        <button class="renpy-btn" id="btn-about" onclick="mostrarInfoRenpy('about', this)">Acerca de</button>
       </nav>
     </div>
 
@@ -250,7 +249,6 @@
     </div>
   </div>
 
-  <!-- PÁGINA DEL ROMPECABEZAS (JUEGO APARTE CON TUS 4 IMÁGENES Y MODO FÁCIL) -->
   <div id="pagina-puzzle" class="page question-page" style="text-align:center;">
     <h2>Rompecabezas de Obras Maestras 🧩</h2>
     <p style="font-size: 20px; margin-left: 0;">Haz clic en una pieza junto al espacio vacío (los números te ayudan a guiar el orden).</p>
@@ -316,11 +314,11 @@
       },
       about: {
         titulo: 'Sobre esta Experiencia',
-        html: `<p>¿Listo para poner a prueba tus conocimientos sobre historia del arte, esculturas antiguas y sus secretos científicos?</p>
+        html: `<p>¿Listo para poner a prueba tus conocimientos sobre la historia del arte, esculturas antiguas y sus secretos científicos?</p>
                <ul>
-                 <li><strong>Start Quiz:</strong> 10 preguntas sobre pintores, esculturas e historia + 1 pregunta Bonus con tiempo límite.</li>
+                 <li><strong>Quiz:</strong> 10 preguntas sobre pintores, esculturas e historia + 1 pregunta Bonus con tiempo límite.</li>
                  <li><strong>Dibujar:</strong> Crea tu versión de <em>La Noche Estrellada</em> o al estilo <em>Cubista</em> de Picasso.</li>
-                 <li><strong>Puzzle:</strong> Reconstruye obras clásicas como <em>La Gran Ola</em>, <em>La Creación de Adán</em> y más.</li>
+                 <li><strong>Rompecabezas:</strong> Reconstruye obras clásicas como <em>La Gran Ola</em>, <em>La Creación de Adán</em> y más.</li>
                </ul>`
       }
     };
@@ -424,7 +422,6 @@
       }
     }
 
-    /* --- LÓGICA DE LA IA ASISTENTE (CORREGIDA Y COMPLETA) --- */
     function toggleAIChat() {
       document.getElementById('aiChatWindow').classList.toggle('open');
     }
