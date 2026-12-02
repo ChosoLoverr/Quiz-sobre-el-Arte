@@ -8,7 +8,6 @@
 </head>
 <body>
 
-  <!-- PANTALLA PRINCIPAL ESTILO REN'PY -->
   <div class="question-page renpy-screen active" id="homePage">
     
     <!-- Mitad Izquierda: Fondo crema con ilustración temática y botones -->
@@ -37,7 +36,6 @@
       </nav>
     </div>
 
-    <!-- Mitad Derecha: Fondo carmesí con título y cuadro de diálogo -->
     <div class="renpy-right-panel">
       <span class="deco-plus">+</span>
       <span class="deco-circle-top"></span>
@@ -62,7 +60,6 @@
 
   </div>
 
-  <!-- ENCABEZADO DEL QUIZ -->
   <h1 id="quizHeader" style="text-align:center; display:none;">¡Responde correctamente!</h1>
 
   <div class="question-page" id="page1" style="text-align:center;">
@@ -210,7 +207,6 @@
     </button>
   </div>
 
-  <!-- PÁGINA DE DIBUJO -->
   <div id="pagina-dibujo" class="page question-page">
     <h2 id="titulo-obra" style="text-align:center;">Dibujemos "La Noche Estrellada"</h2>
     <p id="instruccion-obra" style="text-align:center;">Usa azul para el cielo y amarillo para las estrellas y la luna.</p>
@@ -285,7 +281,6 @@
     </div>
   </div>
 
-  <!-- BOTÓN FLOTANTE Y VENTANA DE IA -->
   <button class="ai-fab" onclick="toggleAIChat()">🧪 IA Arte & Química</button>
 
   <div class="ai-chat-window" id="aiChatWindow">
@@ -309,7 +304,6 @@
   </div>
 
   <script>
-    /* --- LÓGICA DEL MENÚ REN'PY --- */
     const contenidosRenpy = {
       ciencia: {
         titulo: '¿Cómo se relacionan el Arte y la Química?',
@@ -355,7 +349,6 @@
       iniciarPuzzle();
     }
 
-    /* --- LÓGICA DEL ROMPECABEZAS 3x3 (MODO FÁCIL) --- */
     let puzzleTiles = [0, 1, 2, 3, 4, 5, 6, 7, 8];
     let puzzleMoveCount = 0;
 
@@ -368,7 +361,6 @@
       const imgUrl = document.getElementById('selectObraPuzzle').value;
       document.getElementById('puzzleGuideImg').src = imgUrl;
 
-      // Mezcla suave de solo 10 movimientos válidos (mucho más fácil y sin repetir hacia atrás)
       let emptyIdx = 8;
       let prevIdx = -1;
       for (let i = 0; i < 10; i++) {
@@ -499,7 +491,6 @@
       return '🤖 Puedo hablarte sobre la <strong>Mona Lisa</strong>, <strong>Van Gogh</strong>, <strong>Picasso</strong>, <strong>Miguel Ángel</strong>, <strong>los Moáis</strong>, <strong>la Loba Capitolina</strong>, <strong>historia del arte</strong> o <strong>química de pigmentos</strong>. ¿De cuál quieres saber?';
     }
 
-    /* --- LÓGICA ORIGINAL DEL QUIZ Y CANVAS --- */
     const canvas = document.getElementById('miCanvas');
     const ctx = canvas.getContext('2d');
     let dibujando = false;
