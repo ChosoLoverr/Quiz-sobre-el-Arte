@@ -2,36 +2,67 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https://*.wikimedia.org https://*.wikiart.org https://*.shopify.com https://*.meteored.com https://*.arquitecturaydiseno.es https://tse1.mm.bing.net https://fonts.googleapis.com https://fonts.gstatic.com 'unsafe-inline'; img-src * data:;">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https://*.wikimedia.org https://*.wikiart.org https://*.shopify.com https://*.meteored.com https://*.arquitecturaydiseno.es https://*.pinimg.com https://*.cnn.com https://tse1.mm.bing.net https://fonts.googleapis.com https://fonts.gstatic.com 'unsafe-inline'; img-src * data:;">
   <title>Aprende sobre obras de arte y su química</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <div class="question-page active" id="homePage" style="text-align:center; max-width: 850px; margin: 20px auto; padding: 25px; background: rgba(255, 255, 255, 0.92); border-radius: 16px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
-    <h1>Arte y Química: Una Conexión Invisible</h1>
-    <p style="font-size: 22px; line-height: 1.5; margin-left: 0; color: #1e293b;">
-      Aunque parezcan mundos opuestos, <strong>el arte no existiría sin la química</strong>. Detrás de cada pincelada, escultura y restauración hay reacciones químicas fascinantes que dan vida, color y durabilidad a las obras maestras.
-    </p>
+  <!-- PANTALLA PRINCIPAL ESTILO REN'PY -->
+  <div class="question-page renpy-screen active" id="homePage">
+    
+    <!-- Mitad Izquierda: Fondo crema con ilustración temática y botones -->
+    <div class="renpy-left-panel">
+      <div class="renpy-emblem">
+        <svg width="145" height="145" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M98 22H118M103 22V45L84 82C81 88 85 95 92 95H124C131 95 135 88 132 82L113 45V22" stroke="#5C3D2E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="#FDE68A"/>
+          <path d="M88 75H128L132 83C134 88 130 94 124 94H92C86 94 82 88 84 83L88 75Z" fill="#E6552E"/>
+          <circle cx="105" cy="62" r="4" fill="#C81E3A"/>
+          <circle cx="114" cy="52" r="3" fill="#C81E3A"/>
+          <path d="M72 52C44 52 24 72 24 97C24 121 43 138 68 138C76 138 81 132 80 125C79 119 83 114 89 114H98C113 114 124 103 124 89C124 67 101 52 72 52Z" fill="#D98A3C" stroke="#5C3D2E" stroke-width="5" stroke-linejoin="round"/>
+          <circle cx="96" cy="96" r="8" fill="#FBF5E4" stroke="#5C3D2E" stroke-width="4"/>
+          <circle cx="52" cy="78" r="8" fill="#C81E3A"/>
+          <circle cx="75" cy="70" r="8" fill="#2563EB"/>
+          <circle cx="43" cy="102" r="8" fill="#EAB308"/>
+          <circle cx="62" cy="120" r="7" fill="#16A34A"/>
+        </svg>
+      </div>
 
-    <div style="text-align: left; margin: 25px auto; max-width: 720px; font-family: 'Averia Libre', system-ui; font-size: 20px; color: #334155; background: #f8fafc; padding: 20px; border-radius: 12px; border-left: 6px solid #E6552E;">
-      <p style="font-size: 22px; margin: 0 0 10px 0; color: #E6552E;"><strong>¿Cómo se relacionan?</strong></p>
-      <ul style="line-height: 1.6; margin: 0; padding-left: 20px;">
-        <li><strong>Pigmentos y Minerales:</strong> En la antigüedad, los colores se obtenían moliendo rocas y metales. Algunos tonos vibrantes, como el <em>amarillo de cromo</em> usado por Van Gogh, contenían plomo y cromo altamente tóxicos.</li>
-        <li><strong>Reacciones con el Entorno:</strong> La luz, la humedad y el oxígeno transforman las obras con el tiempo. Un ejemplo famoso es el recubrimiento de cobre de la <em>Estatua de la Libertad</em>, que se volvió verde debido a una reacción natural de oxidación.</li>
-        <li><strong>Aglutinantes y Técnicas:</strong> Mezclar pigmentos con aceite de linaza (óleo) o yema de huevo (temple) permite que la pintura se adhiera y seque mediante procesos químicos de polimerización.</li>
-      </ul>
+      <nav class="renpy-menu">
+        <button class="renpy-btn start-highlight" onclick="iniciarQuiz()">Start Quiz</button>
+        <button class="renpy-btn selected" id="btn-ciencia" onclick="mostrarInfoRenpy('ciencia', this)">Ciencia</button>
+        <button class="renpy-btn" onclick="irADibujoDesdeInicio()">Dibujar</button>
+        <button class="renpy-btn" onclick="irAPuzzleDesdeInicio()">Puzzle</button>
+        <button class="renpy-btn" id="btn-about" onclick="mostrarInfoRenpy('about', this)">About</button>
+      </nav>
     </div>
 
-    <p style="font-size: 22px; margin-left: 0; color: #0f172a;">
-      ¿Listo para poner a prueba tus conocimientos sobre historia del arte y sus secretos científicos?
-    </p>
+    <!-- Mitad Derecha: Fondo carmesí con título y cuadro de diálogo -->
+    <div class="renpy-right-panel">
+      <span class="deco-plus">+</span>
+      <span class="deco-circle-top"></span>
+      <span class="deco-circle-bottom"></span>
 
-    <button onclick="iniciarQuiz()" style="background: #E6552E; color: white; border: none; border-radius: 10px; padding: 14px 28px; font-size: 22px; font-weight: bold; cursor: pointer; margin-top: 10px;">
-      Comenzar el Quiz
-    </button>
+      <h1 class="renpy-main-title">ARTE Y<br>QUÍMICA</h1>
+      
+      <div class="renpy-pill-badge">Una Conexión Invisible</div>
+
+      <div class="renpy-info-box" id="renpyInfoBox">
+        <h3>¿Cómo se relacionan el Arte y la Química?</h3>
+        <p>
+          Aunque parezcan mundos opuestos, <strong>el arte no existiría sin la química</strong>. Detrás de cada pincelada, escultura y restauración hay reacciones químicas fascinantes que dan vida, color y durabilidad a las obras maestras:
+        </p>
+        <ul>
+          <li><strong>Pigmentos y Minerales:</strong> En la antigüedad, los colores se obtenían moliendo rocas y metales. Algunos tonos vibrantes, como el <em>amarillo de cromo</em> usado por Van Gogh, contenían plomo y cromo altamente tóxicos.</li>
+          <li><strong>Reacciones con el Entorno:</strong> La luz, la humedad y el oxígeno transforman las obras con el tiempo. Un ejemplo famoso es el recubrimiento de cobre de la <em>Estatua de la Libertad</em>, que se volvió verde debido a una reacción natural de oxidación.</li>
+          <li><strong>Aglutinantes y Técnicas:</strong> Mezclar pigmentos con aceite de linaza (óleo) o yema de huevo (temple) permite que la pintura se adhiera y seque mediante procesos químicos de polimerización.</li>
+        </ul>
+      </div>
+    </div>
+
   </div>
 
+  <!-- ENCABEZADO DEL QUIZ -->
   <h1 id="quizHeader" style="text-align:center; display:none;">¡Responde correctamente!</h1>
 
   <div class="question-page" id="page1" style="text-align:center;">
@@ -179,6 +210,7 @@
     </button>
   </div>
 
+  <!-- PÁGINA DE DIBUJO -->
   <div id="pagina-dibujo" class="page question-page">
     <h2 id="titulo-obra" style="text-align:center;">Dibujemos "La Noche Estrellada"</h2>
     <p id="instruccion-obra" style="text-align:center;">Usa azul para el cielo y amarillo para las estrellas y la luna.</p>
@@ -215,14 +247,259 @@
       <div style="margin-top: 12px; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;">
         <button onclick="verificarDibujo()" style="background:#16a34a; color:white; border:none; border-radius:8px; padding: 10px 18px; font-weight: bold; cursor: pointer;">Verificar Parecido</button>
         <button onclick="limpiarCanvas()" style="background:#ef4444; color:white; border:none; border-radius:8px; padding: 10px 18px; font-weight: bold; cursor: pointer;">Limpiar</button>
-        <button onclick="volverAResultados()" style="background:#64748b; color:white; border:none; border-radius:8px; padding: 10px 18px; font-weight: bold; cursor: pointer;">Volver a Resultados</button>
+        <button onclick="location.reload()" style="background:#64748b; color:white; border:none; border-radius:8px; padding: 10px 18px; font-weight: bold; cursor: pointer;">Volver al Inicio</button>
       </div>
 
       <p id="resultadoDibujo" style="margin-top: 15px; font-weight: bold; font-size: 18px;"></p>
     </div>
   </div>
 
+  <!-- PÁGINA DEL ROMPECABEZAS (JUEGO APARTE CON TUS 4 IMÁGENES Y MODO FÁCIL) -->
+  <div id="pagina-puzzle" class="page question-page" style="text-align:center;">
+    <h2>Rompecabezas de Obras Maestras 🧩</h2>
+    <p style="font-size: 20px; margin-left: 0;">Haz clic en una pieza junto al espacio vacío (los números te ayudan a guiar el orden).</p>
+
+    <div style="display: flex; justify-content: center; align-items: center; gap: 15px; flex-wrap: wrap; margin-bottom: 10px;">
+      <select id="selectObraPuzzle" onchange="iniciarPuzzle()" style="padding: 8px 14px; border-radius: 8px; border: 2px solid #5C3D2E; background: #FBF5E4; color: #5C3D2E; font-weight: bold; font-size: 16px; cursor: pointer;">
+        <option value="https://i.pinimg.com/736x/91/31/c0/9131c035e23eb972db44606fa7344f7a.jpg">La Joven de la Perla (Versión Moderna)</option>
+        <option value="https://upload.wikimedia.org/wikipedia/commons/a/a5/Tsunami_by_hokusai_19th_century.jpg">La Gran Ola de Kanagawa (Hokusai)</option>
+        <option value="https://upload.wikimedia.org/wikipedia/commons/5/5b/Michelangelo_-_Creation_of_Adam_%28cropped%29.jpg">La Creación de Adán (Miguel Ángel)</option>
+        <option value="https://upload.wikimedia.org/wikipedia/commons/4/45/Do%C3%B1a_Juana_la_Loca_%28Pradilla%29.jpg">Doña Juana la Loca (Francisco Pradilla)</option>
+      </select>
+      <span id="puzzleMoves" style="font-family: 'Fredoka', sans-serif; font-size: 20px; color: #C81E3A; font-weight: bold;">Movimientos: 0</span>
+    </div>
+
+    <div class="puzzle-container">
+      <div id="puzzleBoard" class="puzzle-board"></div>
+      <div class="puzzle-guide">
+        <p style="font-size: 15px; font-weight: bold; color: #5C3D2E; margin: 0 0 6px 0;">Imagen Guía:</p>
+        <img id="puzzleGuideImg" src="https://i.pinimg.com/736x/91/31/c0/9131c035e23eb972db44606fa7344f7a.jpg" alt="Guía de la obra">
+      </div>
+    </div>
+
+    <p id="puzzleStatus" style="font-size: 22px; font-weight: bold; color: #16a34a; margin-left: 0; min-height: 30px;"></p>
+
+    <div style="display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;">
+      <button onclick="iniciarPuzzle()" style="background: #C81E3A; color: white; border: none; border-radius: 8px; padding: 10px 18px; font-weight: bold;">Mezclar de nuevo</button>
+      <button onclick="location.reload()" style="background: #5C3D2E; color: #FBF5E4; border: none; border-radius: 8px; padding: 10px 18px; font-weight: bold;">Volver al Inicio</button>
+    </div>
+  </div>
+
+  <!-- BOTÓN FLOTANTE Y VENTANA DE IA -->
+  <button class="ai-fab" onclick="toggleAIChat()">🧪 IA Arte & Química</button>
+
+  <div class="ai-chat-window" id="aiChatWindow">
+    <div class="ai-chat-header">
+      <span>🧪 Asistente IA de Arte</span>
+      <button onclick="toggleAIChat()">✕</button>
+    </div>
+    <div class="ai-chat-messages" id="aiMessages">
+      <div class="ai-msg bot">¡Hola! Pregúntame sobre la <strong>Mona Lisa</strong>, <strong>Van Gogh</strong>, <strong>Picasso</strong>, <strong>esculturas</strong>, <strong>pigmentos</strong> o pide una <strong>pista para el quiz</strong>.</div>
+    </div>
+    <div class="ai-quick-chips">
+      <button class="ai-chip" onclick="enviarPreguntaRapida('Háblame de la Mona Lisa')">Mona Lisa</button>
+      <button class="ai-chip" onclick="enviarPreguntaRapida('¿Por qué es tóxico el amarillo de cromo?')">Amarillo tóxico</button>
+      <button class="ai-chip" onclick="enviarPreguntaRapida('¿Qué son los moáis?')">Moáis</button>
+      <button class="ai-chip" onclick="enviarPreguntaRapida('Dame una pista del quiz')">Pista quiz</button>
+    </div>
+    <div class="ai-chat-input-area">
+      <input type="text" id="aiInput" placeholder="Pregunta sobre cualquier obra o tema..." onkeypress="if(event.key==='Enter') enviarMensajeIA()">
+      <button onclick="enviarMensajeIA()">Enviar</button>
+    </div>
+  </div>
+
   <script>
+    /* --- LÓGICA DEL MENÚ REN'PY --- */
+    const contenidosRenpy = {
+      ciencia: {
+        titulo: '¿Cómo se relacionan el Arte y la Química?',
+        html: `<p>Aunque parezcan mundos opuestos, <strong>el arte no existiría sin la química</strong>. Detrás de cada pincelada, escultura y restauración hay reacciones químicas fascinantes que dan vida, color y durabilidad a las obras maestras:</p>
+               <ul>
+                 <li><strong>Pigmentos y Minerales:</strong> En la antigüedad, los colores se obtenían moliendo rocas y metales. Algunos tonos vibrantes, como el <em>amarillo de cromo</em> usado por Van Gogh, contenían plomo y cromo altamente tóxicos.</li>
+                 <li><strong>Reacciones con el Entorno:</strong> La luz, la humedad y el oxígeno transforman las obras con el tiempo. Un ejemplo famoso es el recubrimiento de cobre de la <em>Estatua de la Libertad</em>, que se volvió verde debido a una reacción natural de oxidación.</li>
+                 <li><strong>Aglutinantes y Técnicas:</strong> Mezclar pigmentos con aceite de linaza (óleo) o yema de huevo (temple) permite que la pintura se adhiera y seque mediante procesos químicos de polimerización.</li>
+               </ul>`
+      },
+      about: {
+        titulo: 'Sobre esta Experiencia',
+        html: `<p>¿Listo para poner a prueba tus conocimientos sobre historia del arte, esculturas antiguas y sus secretos científicos?</p>
+               <ul>
+                 <li><strong>Start Quiz:</strong> 10 preguntas sobre pintores, esculturas e historia + 1 pregunta Bonus con tiempo límite.</li>
+                 <li><strong>Dibujar:</strong> Crea tu versión de <em>La Noche Estrellada</em> o al estilo <em>Cubista</em> de Picasso.</li>
+                 <li><strong>Puzzle:</strong> Reconstruye obras clásicas como <em>La Gran Ola</em>, <em>La Creación de Adán</em> y más.</li>
+               </ul>`
+      }
+    };
+
+    function mostrarInfoRenpy(seccion, botonPresionado) {
+      document.querySelectorAll('.renpy-btn').forEach(btn => btn.classList.remove('selected'));
+      if (botonPresionado) botonPresionado.classList.add('selected');
+
+      const box = document.getElementById('renpyInfoBox');
+      const data = contenidosRenpy[seccion];
+      if (box && data) {
+        box.innerHTML = `<h3>${data.titulo}</h3>${data.html}`;
+      }
+    }
+
+    function irADibujoDesdeInicio() {
+      document.getElementById('homePage').classList.remove('active');
+      document.getElementById('quizHeader').style.display = 'none';
+      document.getElementById('pagina-dibujo').classList.add('active');
+    }
+
+    function irAPuzzleDesdeInicio() {
+      document.getElementById('homePage').classList.remove('active');
+      document.getElementById('quizHeader').style.display = 'none';
+      document.getElementById('pagina-puzzle').classList.add('active');
+      iniciarPuzzle();
+    }
+
+    /* --- LÓGICA DEL ROMPECABEZAS 3x3 (MODO FÁCIL) --- */
+    let puzzleTiles = [0, 1, 2, 3, 4, 5, 6, 7, 8];
+    let puzzleMoveCount = 0;
+
+    function iniciarPuzzle() {
+      puzzleTiles = [0, 1, 2, 3, 4, 5, 6, 7, 8];
+      puzzleMoveCount = 0;
+      document.getElementById('puzzleMoves').innerText = 'Movimientos: 0';
+      document.getElementById('puzzleStatus').innerText = '';
+
+      const imgUrl = document.getElementById('selectObraPuzzle').value;
+      document.getElementById('puzzleGuideImg').src = imgUrl;
+
+      // Mezcla suave de solo 10 movimientos válidos (mucho más fácil y sin repetir hacia atrás)
+      let emptyIdx = 8;
+      let prevIdx = -1;
+      for (let i = 0; i < 10; i++) {
+        const vecinos = obtenerVecinosPuzzle(emptyIdx).filter(v => v !== prevIdx);
+        const randomVecino = vecinos[Math.floor(Math.random() * vecinos.length)];
+        [puzzleTiles[emptyIdx], puzzleTiles[randomVecino]] = [puzzleTiles[randomVecino], puzzleTiles[emptyIdx]];
+        prevIdx = emptyIdx;
+        emptyIdx = randomVecino;
+      }
+      renderizarPuzzle();
+    }
+
+    function obtenerVecinosPuzzle(idx) {
+      const fila = Math.floor(idx / 3);
+      const col = idx % 3;
+      const vecinos = [];
+      if (fila > 0) vecinos.push(idx - 3);
+      if (fila < 2) vecinos.push(idx + 3);
+      if (col > 0) vecinos.push(idx - 1);
+      if (col < 2) vecinos.push(idx + 1);
+      return vecinos;
+    }
+
+    function renderizarPuzzle() {
+      const board = document.getElementById('puzzleBoard');
+      const imgUrl = document.getElementById('selectObraPuzzle').value;
+      board.innerHTML = '';
+
+      puzzleTiles.forEach((tileVal, posIdx) => {
+        const div = document.createElement('div');
+        div.className = 'puzzle-tile' + (tileVal === 8 ? ' empty' : '');
+
+        if (tileVal !== 8) {
+          const origRow = Math.floor(tileVal / 3);
+          const origCol = tileVal % 3;
+          div.style.backgroundImage = `url('${imgUrl}')`;
+          div.style.backgroundPosition = `-${origCol * 120}px -${origRow * 120}px`;
+          div.innerHTML = `<span>${tileVal + 1}</span>`;
+          div.onclick = () => moverPiezaPuzzle(posIdx);
+        }
+        board.appendChild(div);
+      });
+    }
+
+    function moverPiezaPuzzle(posIdx) {
+      const emptyIdx = puzzleTiles.indexOf(8);
+      const vecinos = obtenerVecinosPuzzle(emptyIdx);
+      if (vecinos.includes(posIdx)) {
+        [puzzleTiles[emptyIdx], puzzleTiles[posIdx]] = [puzzleTiles[posIdx], puzzleTiles[emptyIdx]];
+        puzzleMoveCount++;
+        document.getElementById('puzzleMoves').innerText = `Movimientos: ${puzzleMoveCount}`;
+        renderizarPuzzle();
+        verificarVictoriaPuzzle();
+      }
+    }
+
+    function verificarVictoriaPuzzle() {
+      const gano = puzzleTiles.every((val, idx) => val === idx);
+      if (gano) {
+        document.getElementById('puzzleStatus').innerText = `🎉 ¡Excelente! Armaste la obra en ${puzzleMoveCount} movimientos.`;
+      }
+    }
+
+    /* --- LÓGICA DE LA IA ASISTENTE (CORREGIDA Y COMPLETA) --- */
+    function toggleAIChat() {
+      document.getElementById('aiChatWindow').classList.toggle('open');
+    }
+
+    function enviarPreguntaRapida(texto) {
+      document.getElementById('aiInput').value = texto;
+      enviarMensajeIA();
+    }
+
+    function normalizarTexto(str) {
+      return str.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    }
+
+    function enviarMensajeIA() {
+      const input = document.getElementById('aiInput');
+      const texto = input.value.trim();
+      if (!texto) return;
+
+      const messagesBox = document.getElementById('aiMessages');
+      messagesBox.innerHTML += `<div class="ai-msg user">${texto}</div>`;
+      input.value = '';
+
+      const respuesta = generarRespuestaIA(normalizarTexto(texto));
+      setTimeout(() => {
+        messagesBox.innerHTML += `<div class="ai-msg bot">${respuesta}</div>`;
+        messagesBox.scrollTop = messagesBox.scrollHeight;
+      }, 250);
+    }
+
+    function generarRespuestaIA(q) {
+      if (q.includes('mona lisa') || q.includes('gioconda') || q.includes('leonardo') || q.includes('da vinci')) {
+        return '🖼️ <strong>La Gioconda (Mona Lisa)</strong> es un retrato al óleo sobre tabla de álamo pintado por <strong>Leonardo da Vinci</strong> en el Renacimiento. Es famosa por su sonrisa enigmática y la técnica del <em>sfumato</em>, que difumina los bordes sin líneas duras.';
+      }
+      if (q.includes('van gogh') || q.includes('noche estrellada') || q.includes('amarillo') || q.includes('cromo')) {
+        return '🌌 <strong>Vincent van Gogh</strong> pintó <em>La Noche Estrellada</em> usando <strong>amarillo de cromo</strong>, un pigmento muy brillante pero tóxico (hecho con plomo y cromo) que con la luz solar y la humedad sufre reducción química y se oscurece.';
+      }
+      if (q.includes('picasso') || q.includes('cubismo') || q.includes('surrealismo') || q.includes('jacqueline')) {
+        return '🔷 <strong>Pablo Picasso</strong> es el máximo exponente del <strong>cubismo</strong>, un movimiento que descompone la realidad en figuras geométricas y múltiples puntos de vista, como en <em>Jacqueline con flores</em> y el <em>Guernica</em>.';
+      }
+      if (q.includes('estatua') || q.includes('libertad') || q.includes('verde') || q.includes('cobre') || q.includes('oxidacion')) {
+        return '🗽 La <strong>Estatua de la Libertad</strong> está recubierta de <strong>cobre</strong>. Al reaccionar durante décadas con el oxígeno, el agua y el aire formó una pátina verde de carbonatos y sulfatos de cobre que además protege el metal interior.';
+      }
+      if (q.includes('moai') || q.includes('pascua') || q.includes('rapa nui')) {
+        return '🗿 Los <strong>moáis</strong> son esculturas monolíticas de piedra talladas en la Isla de Pascua que representan a <strong>ancestros y líderes importantes</strong> de los clanes Rapa Nui.';
+      }
+      if (q.includes('loba') || q.includes('roma') || q.includes('romulo')) {
+        return '🐺 La <strong>Loba Capitolina</strong> representa el origen mitológico de <strong>Roma</strong>: según la leyenda, amamantó a los gemelos Rómulo y Remo tras ser abandonados.';
+      }
+      if (q.includes('david') || q.includes('miguel angel') || q.includes('adan') || q.includes('escultura')) {
+        return '🏛️ <strong>Miguel Ángel</strong> creó obras maestras como el <em>David</em> y el fresco de <em>La Creación de Adán</em>. Las esculturas sirven para decorar, expresar ideas y representar la identidad de un país.';
+      }
+      if (q.includes('perla') || q.includes('vermeer') || q.includes('ola') || q.includes('kanagawa') || q.includes('juana')) {
+        return '🎨 Esas obras están en nuestro <strong>Puzzle</strong>: <em>La Joven de la Perla</em> (inspirada en Vermeer), <em>La Gran Ola de Kanagawa</em> (grabado japonés de Hokusai con azul de Prusia), <em>La Creación de Adán</em> y <em>Doña Juana la Loca</em> de Francisco Pradilla.';
+      }
+      if (q.includes('rupestre') || q.includes('antiguo') || q.includes('historia') || q.includes('empezo')) {
+        return '🦴 El arte humano no empezó hace 400 años a.C., sino hace aproximadamente <strong>40,000 años</strong> con las pinturas rupestres, y abarca música, danza, arquitectura, pintura y escultura.';
+      }
+      if (q.includes('oleo') || q.includes('aglutinante') || q.includes('polimerizacion') || q.includes('temple')) {
+        return '🧪 Los <strong>aglutinantes</strong> unen los pigmentos: el óleo usa aceite de linaza (que endurece por polimerización oxidativa) y el temple usa yema de huevo.';
+      }
+      if (q.includes('pista') || q.includes('quiz') || q.includes('ayuda')) {
+        return '💡 <strong>Pistas para el Quiz:</strong> 1) La Mona Lisa es de Da Vinci. 2) El arte tiene ~40,000 años. 3) La Loba representa a Roma. 4) La Estatua de la Libertad es verde por una reacción del cobre.';
+      }
+      return '🤖 Puedo hablarte sobre la <strong>Mona Lisa</strong>, <strong>Van Gogh</strong>, <strong>Picasso</strong>, <strong>Miguel Ángel</strong>, <strong>los Moáis</strong>, <strong>la Loba Capitolina</strong>, <strong>historia del arte</strong> o <strong>química de pigmentos</strong>. ¿De cuál quieres saber?';
+    }
+
+    /* --- LÓGICA ORIGINAL DEL QUIZ Y CANVAS --- */
     const canvas = document.getElementById('miCanvas');
     const ctx = canvas.getContext('2d');
     let dibujando = false;

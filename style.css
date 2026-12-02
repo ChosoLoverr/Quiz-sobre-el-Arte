@@ -1,34 +1,239 @@
 @import url('https://fonts.googleapis.com/css2?family=Shojumaru&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Limelight&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Averia+Libre:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Oswald:wght@700&display=swap');
+
+* {
+  box-sizing: border-box;
+}
+
 body {
+  margin: 0;
+  padding: 0;
   background-image: url(https://tse1.mm.bing.net/th/id/OIP.rL1KafdmmFgwqmxTBpfbtAHaHa?r=0&rs=1&pid=ImgDetMain&o=7&rm=3);
   background-color: rgba(255, 255, 255, 0.6);
   background-blend-mode: lighten;
 }
 
-    .question-page {
-      display: none;
-    }
-    .question-page.active {
-      display: block;
-    }
-    .page, #resultsPage {
-    display: none;
-    }
+/* --- PANTALLA PRINCIPAL ESTILO REN'PY --- */
+#homePage.renpy-screen {
+  display: none;
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+}
 
-    .page.active, #resultsPage.active {
-    display: block;
-    }
-    .feedback {
-      margin-top: 10px;
-      font-weight: bold;
-    }
-    button {
-      margin-top: 15px;
-      padding: 10px 15px;
-      cursor: pointer;
-    }
+#homePage.renpy-screen.active {
+  display: flex;
+  flex-direction: row;
+}
+
+/* Panel Izquierdo: Fondo crema y menú vertical */
+.renpy-left-panel {
+  width: 48%;
+  background-color: #FBF5E4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  position: relative;
+}
+
+.renpy-emblem {
+  margin-bottom: 25px;
+  text-align: center;
+  animation: flotar 3s ease-in-out infinite;
+}
+
+@keyframes flotar {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+.renpy-menu {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.renpy-btn {
+  background: transparent;
+  border: none;
+  font-family: 'Fredoka', 'Averia Libre', sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: #5C3D2E;
+  padding: 6px 20px;
+  margin: 0;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  letter-spacing: 0.5px;
+}
+
+.renpy-btn:hover,
+.renpy-btn.selected {
+  color: #64748B;
+  transform: scale(1.08);
+}
+
+.renpy-btn.start-highlight {
+  color: #C81E3A;
+}
+
+.renpy-btn.start-highlight:hover {
+  color: #64748B;
+}
+
+/* Panel Derecho: Fondo carmesí, formas geométricas y título */
+.renpy-right-panel {
+  width: 52%;
+  background-color: #C81E3A;
+  color: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 35px;
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+}
+
+/* Decoraciones geométricas estilo la imagen */
+.deco-plus {
+  position: absolute;
+  top: 40px;
+  left: 50px;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 42px;
+  font-weight: 700;
+  color: #FFFFFF;
+  user-select: none;
+}
+
+.deco-circle-top {
+  position: absolute;
+  top: 40px;
+  right: 50px;
+  width: 24px;
+  height: 24px;
+  border: 6px solid #FFFFFF;
+  border-radius: 50%;
+}
+
+.deco-circle-bottom {
+  position: absolute;
+  bottom: 40px;
+  left: 40px;
+  width: 24px;
+  height: 24px;
+  border: 6px solid #FFFFFF;
+  border-radius: 50%;
+}
+
+.renpy-main-title {
+  font-family: 'Oswald', sans-serif;
+  font-size: 64px;
+  font-weight: 700;
+  line-height: 1.05;
+  color: #FFFFFF;
+  margin: 0 0 20px 0;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.renpy-pill-badge {
+  background-color: #FFFFFF;
+  color: #C81E3A;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  padding: 9px 30px;
+  border-radius: 50px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Caja de información interactiva dentro del panel derecho */
+.renpy-info-box {
+  background: rgba(251, 245, 228, 0.96);
+  color: #3E2723;
+  border-radius: 16px;
+  padding: 18px 22px;
+  max-width: 560px;
+  width: 100%;
+  max-height: 330px;
+  overflow-y: auto;
+  text-align: left;
+  font-family: 'Averia Libre', system-ui;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  border: 3px solid #FFFFFF;
+}
+
+.renpy-info-box h3 {
+  margin: 0 0 8px 0;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 21px;
+  color: #C81E3A;
+}
+
+.renpy-info-box p,
+.renpy-info-box li {
+  font-family: 'Averia Libre', system-ui;
+  font-size: 16px;
+  line-height: 1.45;
+  margin: 0 0 8px 0;
+  color: #2D1E17;
+}
+
+.renpy-info-box ul {
+  margin: 6px 0 8px 0;
+  padding-left: 20px;
+}
+
+/* Responsivo para celulares o pantallas pequeñas */
+@media (max-width: 850px) {
+  #homePage.renpy-screen.active {
+    flex-direction: column;
+  }
+  .renpy-left-panel,
+  .renpy-right-panel {
+    width: 100%;
+    min-height: 50vh;
+  }
+  .renpy-main-title {
+    font-size: 48px;
+  }
+}
+
+/* --- ESTILOS DEL QUIZ Y DIBUJO --- */
+.question-page {
+  display: none;
+  padding: 20px;
+}
+.question-page.active {
+  display: block;
+}
+.page, #resultsPage {
+  display: none;
+}
+.page.active, #resultsPage.active {
+  display: block;
+}
+.feedback {
+  margin-top: 10px;
+  font-weight: bold;
+  font-size: 25px;
+}
+button {
+  margin-top: 15px;
+  padding: 10px 15px;
+  cursor: pointer;
+}
 h1 {
   font-family: "Shojumaru", system-ui;
   color: #E6552E;
@@ -46,20 +251,231 @@ p {
   font-size: 30px;
 }
 img {
-	border-image: url(https://1.gravatar.com/avatar/494559f20a360e531afce83d959f38a5?s=500&d=identicon&r=g) 16 16 round;
-	border-width: 20px;
+  border-image: url(https://1.gravatar.com/avatar/494559f20a360e531afce83d959f38a5?s=500&d=identicon&r=g) 16 16 round;
+  border-width: 20px;
 }
-
 .question-page label {
-    font-size: 25px;
-    cursor: pointer;
+  font-size: 25px;
+  cursor: pointer;
 }
-
 .question-page input[type="radio"] {
-    transform: scale(1.4);
-    margin-right: 8px;
+  transform: scale(1.4);
+  margin-right: 8px;
 }
 
-.feedback {
-    font-size: 25px;
+/* --- ESTILOS DEL ROMPECABEZAS --- */
+.puzzle-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin: 15px auto;
+}
+
+.puzzle-board {
+  display: grid;
+  grid-template-columns: repeat(3, 120px);
+  grid-template-rows: repeat(3, 120px);
+  gap: 4px;
+  background: #5C3D2E;
+  padding: 8px;
+  border-radius: 14px;
+  width: fit-content;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+}
+
+.puzzle-tile {
+  width: 120px;
+  height: 120px;
+  background-size: 360px 360px;
+  background-repeat: no-repeat;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+  border: 2px solid #FBF5E4;
+  position: relative;
+}
+
+.puzzle-tile span {
+  position: absolute;
+  top: 4px;
+  left: 6px;
+  background: rgba(92, 61, 46, 0.75);
+  color: #FBF5E4;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 13px;
+  padding: 1px 6px;
+  border-radius: 6px;
+}
+
+.puzzle-tile:hover {
+  transform: scale(0.97);
+}
+
+.puzzle-tile.empty {
+  background: rgba(251, 245, 228, 0.25) !important;
+  border: 2px dashed #FBF5E4;
+  cursor: default;
+}
+
+.puzzle-guide {
+  background: #FBF5E4;
+  border: 3px solid #5C3D2E;
+  border-radius: 14px;
+  padding: 10px;
+  text-align: center;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+}
+
+.puzzle-guide img {
+  width: 170px;
+  height: 170px;
+  object-fit: cover;
+  border: none !important;
+  border-radius: 8px;
+  display: block;
+}
+
+/* --- ESTILOS DE LA IA ASISTENTE --- */
+.ai-fab {
+  position: fixed;
+  bottom: 22px;
+  right: 22px;
+  background: #5C3D2E;
+  color: #FBF5E4;
+  border: 3px solid #FBF5E4;
+  border-radius: 50px;
+  padding: 12px 20px;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+  z-index: 9999;
+  margin: 0;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.ai-fab:hover {
+  background: #C81E3A;
+  transform: scale(1.06);
+}
+
+.ai-chat-window {
+  display: none;
+  position: fixed;
+  bottom: 82px;
+  right: 22px;
+  width: 350px;
+  max-width: 92vw;
+  background: #FBF5E4;
+  border: 3px solid #5C3D2E;
+  border-radius: 18px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+  z-index: 9999;
+  overflow: hidden;
+  font-family: 'Averia Libre', system-ui;
+}
+
+.ai-chat-window.open {
+  display: flex;
+  flex-direction: column;
+}
+
+.ai-chat-header {
+  background: #C81E3A;
+  color: #FFFFFF;
+  padding: 12px 16px;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.ai-chat-header button {
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 18px;
+  margin: 0;
+  padding: 0 4px;
+}
+
+.ai-chat-messages {
+  padding: 12px;
+  height: 250px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ai-msg {
+  padding: 9px 12px;
+  border-radius: 12px;
+  font-size: 15px;
+  line-height: 1.4;
+  max-width: 86%;
+  margin: 0;
+}
+
+.ai-msg.bot {
+  background: #FFFFFF;
+  color: #2D1E17;
+  border: 1px solid #E2D5B7;
+  align-self: flex-start;
+}
+
+.ai-msg.user {
+  background: #5C3D2E;
+  color: #FBF5E4;
+  align-self: flex-end;
+}
+
+.ai-quick-chips {
+  display: flex;
+  gap: 5px;
+  padding: 6px 10px;
+  overflow-x: auto;
+  background: #F3E9D2;
+}
+
+.ai-chip {
+  background: #FFFFFF;
+  border: 1px solid #C81E3A;
+  color: #C81E3A;
+  border-radius: 20px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-family: 'Fredoka', sans-serif;
+  white-space: nowrap;
+  margin: 0;
+}
+
+.ai-chat-input-area {
+  display: flex;
+  border-top: 2px solid #E2D5B7;
+  background: #FFFFFF;
+}
+
+.ai-chat-input-area input {
+  flex: 1;
+  border: none;
+  padding: 10px 12px;
+  font-family: 'Averia Libre', system-ui;
+  font-size: 15px;
+  outline: none;
+}
+
+.ai-chat-input-area button {
+  background: #C81E3A;
+  color: white;
+  border: none;
+  padding: 0 15px;
+  margin: 0;
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 700;
 }
